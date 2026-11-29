@@ -1,0 +1,12 @@
+{
+  "name": "yp-barber",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pg": "^8.16.3",
+    "qrcode": "^1.5.4"
+  }
+}
