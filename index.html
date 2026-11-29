@@ -1,1 +1,330 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=../index.html"><title>Site da barbearia — YP Barber</title><link rel="stylesheet" href="../css/estilo.css"><script>location.replace('../index.html')</script></head><body><main class="access-screen"><section class="access-card"><div class="brand"><div class="logo">YP</div><div><b>YAGO PIKACHU</b><small>BARBER • JÓQUEI</small></div></div><h1>Site da barbearia</h1><p class="muted">Abrindo a tela solicitada…</p><a class="btn gold" href="../index.html">Continuar</a></section></main></body></html>
+```html
+<div class="card">
+<h2>Desempenho da equipe</h2>
+<div id="reportBarbers" class="activity">
+</div>
+</div>
+<div class="card">
+<h2>Horários de pico</h2>
+<div id="reportPeakHours" class="barlist">
+</div>
+</div>
+<div class="card">
+<h2>Clientes recorrentes</h2>
+<div id="reportLoyalty" class="activity">
+</div>
+</div>
+</div>
+</section>
+<section class="page" id="servicos">
+<div class="sectionhead">
+<div>
+<h2>Serviços & preços</h2>
+<p>Cadastre os serviços oferecidos e seus valores</p>
+</div>
+<button class="btn gold" onclick="openModal('serviceModal')">＋ Novo serviço</button>
+</div>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>SERVIÇO</th>
+<th>DURAÇÃO</th>
+<th>PREÇO</th>
+<th>STATUS</th>
+<th>AÇÕES</th>
+</tr>
+</thead>
+<tbody id="serviceRows">
+</tbody>
+</table>
+</div>
+</section>
+<section class="page" id="estoque">
+<div class="sectionhead">
+<div>
+<h2>Produtos & estoque</h2>
+<p>Controle de produtos usados e vendidos</p>
+</div>
+<button class="btn gold" onclick="openModal('productModal')">＋ Novo produto</button>
+</div>
+<div class="grid stats">
+<div class="card">
+<div class="stathead">Itens cadastrados</div>
+<div class="statnum" id="stockItems">0</div>
+</div>
+<div class="card">
+<div class="stathead">Estoque baixo</div>
+<div class="statnum" id="stockLow">0</div>
+</div>
+<div class="card">
+<div class="stathead">Valor em estoque</div>
+<div class="statnum" id="stockValue">R$ 0,00</div>
+</div>
+</div>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>PRODUTO</th>
+<th>QUANTIDADE</th>
+<th>ESTOQUE MÍNIMO</th>
+<th>CUSTO</th>
+<th>STATUS</th>
+<th>AÇÕES</th>
+</tr>
+</thead>
+<tbody id="stockRows">
+</tbody>
+</table>
+</div>
+</section>
+<section class="page" id="qr">
+<div class="sectionhead">
+<div>
+<h2>QR Code permanente</h2>
+<p>Deixe o código disponível para os clientes entrarem na fila</p>
+</div>
+<button class="btn" onclick="printQRCode()">Imprimir QR</button>
+</div>
+<div class="card qr-card">
+<h3>Fila digital YP Barber</h3>
+<p class="muted">O QR Code direciona o cliente para a fila presencial.</p>
+<div id="qrImage">
+</div>
+<div id="qrLink" class="muted">
+</div>
+<button class="btn gold" onclick="downloadQRCode()">Baixar QR Code</button>
+</div>
+</section>
+<section class="page" id="promocoes">
+<div class="sectionhead">
+<div>
+<h2>Promoções & cupons</h2>
+<p>Crie ofertas para divulgar no site e aplicar no agendamento</p>
+</div>
+<span class="pill">MARKETING</span>
+</div>
+<div class="grid cols">
+<div class="card">
+<h3>Nova promoção</h3>
+<div class="field">
+<label>Título da oferta</label>
+<input id="promoTitle" placeholder="Ex.: Combo corte + barba">
+</div>
+<div class="field">
+<label>Descrição</label>
+<textarea id="promoDescription" rows="3" placeholder="Detalhes da promoção">
+</textarea>
+</div>
+<div class="formgrid">
+<div class="field">
+<label>Preço promocional (R$)</label>
+<input id="promoPrice" type="number" min="0" step="0.01">
+</div>
+<div class="field">
+<label>Validade</label>
+<input id="promoExpiry" type="date">
+</div>
+</div>
+<div class="field">
+<label>Imagem (URL opcional)</label>
+<input id="promoImage" type="url" placeholder="https://...">
+</div>
+<button class="btn gold" onclick="addPromotion()">Publicar promoção</button>
+</div>
+<div class="card">
+<h3>Novo cupom de desconto</h3>
+<div class="field">
+<label>Código do cupom</label>
+<input id="couponCode" placeholder="YP10">
+</div>
+<div class="formgrid">
+<div class="field">
+<label>Tipo de desconto</label>
+<select id="couponType">
+<option value="percentual">Percentual (%)</option>
+<option value="fixo">Valor fixo (R$)</option>
+</select>
+</div>
+<div class="field">
+<label>Valor do desconto</label>
+<input id="couponDiscount" type="number" min="0.01" step="0.01" value="10">
+</div>
+<div class="field">
+<label>Início da validade</label>
+<input id="couponFrom" type="date">
+</div>
+<div class="field">
+<label>Fim da validade</label>
+<input id="couponExpiry" type="date">
+</div>
+</div>
+<div class="field">
+<label>Limite total de utilizações (opcional)</label>
+<input id="couponLimit" type="number" min="1" placeholder="Sem limite">
+</div>
+<div class="field">
+<label>Serviços aplicáveis (vazio = todos)</label>
+<select id="couponServices" multiple size="3">
+</select>
+</div>
+<button class="btn gold" onclick="addCoupon()">Criar cupom</button>
+</div>
+</div>
+<div class="card" style="margin-top:15px">
+<h3>Ofertas e cupons ativos</h3>
+<div id="promoAdminList">
+</div>
+</div>
+</section>
+<section class="page" id="avaliacoes">
+<div class="sectionhead">
+<div>
+<h2>Avaliações recebidas</h2>
+<p>Notas do estabelecimento e de cada profissional</p>
+</div>
+<span class="pill green">PÓS-ATENDIMENTO</span>
+</div>
+<div class="grid stats">
+<div class="card">
+<div class="stathead">Nota do estabelecimento</div>
+<div class="statnum" id="shopRating">—</div>
+<div class="muted">Média das avaliações</div>
+</div>
+<div class="card">
+<div class="stathead">Avaliações recebidas</div>
+<div class="statnum" id="reviewCount">0</div>
+<div class="muted">Clientes que responderam</div>
+</div>
+</div>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>CLIENTE</th>
+<th>ESTABELECIMENTO</th>
+<th>ATENDIMENTO</th>
+<th>BARBEIRO</th>
+<th>COMENTÁRIO</th>
+</tr>
+</thead>
+<tbody id="reviewRows">
+</tbody>
+</table>
+</div>
+</section>
+<section class="page" id="config">
+<div class="grid panelgrid">
+<div class="card">
+<h2>Dados da barbearia</h2>
+<div class="formgrid">
+<div class="field">
+<label>Nome</label>
+<input id="businessName" value="Yago Pikachu Barber">
+</div>
+<div class="field">
+<label>Unidade</label>
+<input id="businessUnit" value="North Shopping Jóquei, Piso 2">
+</div>
+<div class="field">
+<label>WhatsApp</label>
+<input id="businessWhatsapp" value="558591487424">
+</div>
+<div class="field">
+<label>Instagram</label>
+<input id="businessInstagram" value="yagopikachubarbernorthshopping">
+</div>
+</div>
+<div class="actions">
+<button class="btn gold" onclick="savePublicInfo()">Salvar alterações</button>
+</div>
+</div>
+<div class="card">
+<h2>Informações públicas adicionais</h2>
+<div class="field">
+<label>Quem somos</label>
+<input id="aboutInput" value="Uma barbearia dedicada a entregar uma experiência de cuidado e estilo.">
+</div>
+<div class="formgrid" style="margin-top:12px">
+<div class="field">
+<label>Ano de início das atividades</label>
+<input id="marketSince" type="number" value="2020">
+</div>
+<div class="field">
+<label>Endereço exibido</label>
+<input id="publicAddress" value="North Shopping Jóquei, Piso 2 • Fortaleza - CE">
+</div>
+<div class="field">
+<label>WhatsApp (somente números)</label>
+<input id="publicWhatsapp" value="558591487424">
+</div>
+<div class="field">
+<label>Instagram (usuário)</label>
+<input id="publicInstagram" value="yagopikachubarbernorthshopping">
+</div>
+</div>
+<button class="btn gold" onclick="savePublicInfo()">Salvar informações do site</button>
+</div>
+<div class="card">
+<h2>Usuários e permissões</h2>
+<p class="muted">Ative, bloqueie, redefina senhas e ajuste as permissões de cada conta.</p>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>USUÁRIO</th>
+<th>PERFIL</th>
+<th>STATUS</th>
+<th>PERMISSÕES</th>
+<th>AÇÕES</th>
+</tr>
+</thead>
+<tbody id="adminUserRows">
+</tbody>
+</table>
+</div>
+<button class="btn" onclick="openModal('staffModal')">＋ Criar login de barbeiro</button>
+</div>
+<div class="card">
+<h2>Segurança da administração</h2>
+<p class="muted">Ative verificação em duas etapas com aplicativo autenticador.</p>
+<div id="twoFactorStatus" class="notice">Verificando configuração…</div>
+<div class="actions">
+<button class="btn gold" onclick="setupTwoFactor()">Configurar 2FA</button>
+<button class="btn danger" onclick="disableTwoFactor()">Desativar 2FA</button>
+</div>
+<div id="twoFactorSetup">
+</div>
+</div>
+<div class="card">
+<h2>Dados de acesso do administrador</h2>
+<div class="field">
+<label>Nome</label>
+<input id="adminAccountName">
+</div>
+<div class="field">
+<label>E-mail de login</label>
+<input id="adminAccountEmail" type="email">
+</div>
+<div class="field">
+<label>Nova senha (opcional, mínimo 12 caracteres)</label>
+<input id="adminAccountPassword" type="password">
+</div>
+<button class="btn gold" onclick="saveAdminAccount()">Salvar dados de acesso</button>
+</div>
+<div class="card">
+<h2>Horários de funcionamento</h2>
+<p class="muted">Defina abertura e fechamento por dia. Os horários são validados pelo servidor.</p>
+<div id="openingHoursEditor">
+</div>
+<button class="btn gold" onclick="saveOpeningHours()">Salvar horários</button>
+</div>
+<div class="card">
+<h2>Privacidade e segurança</h2>
+<p class="muted">Consentimento, política de privacidade, controle de acesso, registro de atividades e canal para solicitações dos titulares.</p>
+<span class="pill">Controle de acesso no servidor</span>
+</div>
+</div>
+</section>
+</main>
