@@ -1,9 +1,4 @@
 {
-  "functions": {
-    "api/app.js": {
-      "maxDuration": 30
-    }
-  },
   "headers": [
     {
       "source": "/(.*)",
@@ -26,6 +21,5 @@
         }
       ]
     }
-  ],
-  "buildCommand": "if [ -f source.tar.gz ]; then tar -xzf source.tar.gz -C . && rm -f source.tar.gz; fi"
+  ]
 }
